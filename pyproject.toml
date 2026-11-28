@@ -26,6 +26,7 @@ dev = [
   "pre-commit>=3.7",
 ]
 report = ["markdown>=3.6"]
+demo = ["streamlit>=1.40"]
 
 [project.scripts]
 soccer = "soccer_predict.cli:main"
