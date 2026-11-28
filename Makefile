@@ -54,8 +54,8 @@ secrets: ## gitleaks over full git history (brew install gitleaks)
 
 check: lint typecheck test text secrets ## everything CI runs
 
-pdf: ## render specs and the midterm report to build/pdf/*.pdf
-	$(BIN)/python scripts/build_pdf.py docs/specs/khadim-tiers.md docs/specs/ryann-classifier.md reports/midterm/midterm-report.md
+pdf: ## render specs, midterm and final reports to build/pdf/*.pdf
+	$(BIN)/python scripts/build_pdf.py docs/specs/khadim-tiers.md docs/specs/ryann-classifier.md docs/specs/ryann-final.md reports/midterm/midterm-report.md reports/final/Group5_SoccerPrediction_FinalReport.md
 
 clean: ## remove caches and build output
 	rm -rf build .pytest_cache .mypy_cache .ruff_cache .coverage htmlcov
