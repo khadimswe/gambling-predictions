@@ -51,6 +51,37 @@ For each side (`home_` and `away_` prefix), the mean over that team's **previous
 The tier model is fit on training seasons only. Validation and test matches are
 assigned to the frozen training centroids, so these columns do not leak.
 
+## Soft tier features (final phase, safe to use)
+
+A Gaussian mixture on the same 9 standardized form features gives each side a
+probability for every tier instead of one hard label (`soft_tiers.py`).
+
+| Column | Type | Meaning |
+|---|---|---|
+| `home_tier_p1`, `home_tier_p2`, `home_tier_p3` | float | P(home side is in tier k); the three sum to 1 |
+| `away_tier_p1`, `away_tier_p2`, `away_tier_p3` | float | the same for the away side |
+
+Fit on training snapshots only, like the hard tiers. `soft_tiers.soft_tier_columns()`
+lists the six names.
+
+## Elo features (final phase, safe to use)
+
+Pre-match Elo ratings, one rating system per league (`elo.py`, parameters in
+`elo.EloParams`: K = 10, home advantage 50, 30% pull to the league mean each summer,
+goal-margin multiplier on, promoted teams start at the mean of the relegated teams).
+
+| Column | Type | Meaning |
+|---|---|---|
+| `home_elo`, `away_elo` | float | each side's rating **before** kickoff (about 1350 to 1700) |
+| `elo_diff` | float | `home_elo - away_elo`, without the home advantage |
+
+A rating only uses results of earlier matches; `tests/test_elo.py` checks that
+changing a match's result never changes the ratings stored for that match.
+`elo.ELO_COLUMNS` lists the three names.
+
+These nine final-phase columns are **not** in `classifier.feature_columns()` yet, so
+the midterm classifier results are unchanged. Adding them is Ryann's call.
+
 ## Not in this file
 
 The match's own stats (goals, shots, cards) and the bookmaker odds live in
