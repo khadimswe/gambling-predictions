@@ -1,0 +1,282 @@
+{
+  "val": {
+    "class_prior": {
+      "n": 1758,
+      "accuracy": 0.4522,
+      "macro_f1": 0.2076,
+      "confusion_matrix": [
+        [
+          795,
+          0,
+          0
+        ],
+        [
+          449,
+          0,
+          0
+        ],
+        [
+          514,
+          0,
+          0
+        ]
+      ],
+      "log_loss": 1.0677
+    },
+    "kmeans_tier_pair": {
+      "n": 1758,
+      "accuracy": 0.5017,
+      "macro_f1": 0.3431,
+      "confusion_matrix": [
+        [
+          725,
+          0,
+          70
+        ],
+        [
+          376,
+          0,
+          73
+        ],
+        [
+          357,
+          0,
+          157
+        ]
+      ],
+      "log_loss": 1.007
+    },
+    "gmm_soft_tier_pair": {
+      "n": 1758,
+      "accuracy": 0.5068,
+      "macro_f1": 0.3506,
+      "confusion_matrix": [
+        [
+          723,
+          0,
+          72
+        ],
+        [
+          376,
+          0,
+          73
+        ],
+        [
+          346,
+          0,
+          168
+        ]
+      ],
+      "log_loss": 1.0067
+    },
+    "elo": {
+      "n": 1758,
+      "accuracy": 0.5273,
+      "macro_f1": 0.3869,
+      "confusion_matrix": [
+        [
+          667,
+          0,
+          128
+        ],
+        [
+          326,
+          0,
+          123
+        ],
+        [
+          254,
+          0,
+          260
+        ]
+      ],
+      "log_loss": 0.9885
+    },
+    "elo_plus_soft_tiers": {
+      "n": 1758,
+      "accuracy": 0.5262,
+      "macro_f1": 0.3848,
+      "confusion_matrix": [
+        [
+          674,
+          0,
+          121
+        ],
+        [
+          336,
+          0,
+          113
+        ],
+        [
+          263,
+          0,
+          251
+        ]
+      ],
+      "log_loss": 0.9876
+    },
+    "bookmaker_reference": {
+      "n": 1758,
+      "accuracy": 0.5313,
+      "macro_f1": 0.3896,
+      "confusion_matrix": [
+        [
+          673,
+          0,
+          122
+        ],
+        [
+          323,
+          0,
+          126
+        ],
+        [
+          253,
+          0,
+          261
+        ]
+      ],
+      "log_loss": 0.9759
+    }
+  },
+  "test": {
+    "class_prior": {
+      "n": 1760,
+      "accuracy": 0.4489,
+      "macro_f1": 0.2065,
+      "confusion_matrix": [
+        [
+          790,
+          0,
+          0
+        ],
+        [
+          450,
+          0,
+          0
+        ],
+        [
+          520,
+          0,
+          0
+        ]
+      ],
+      "log_loss": 1.0695
+    },
+    "kmeans_tier_pair": {
+      "n": 1760,
+      "accuracy": 0.4938,
+      "macro_f1": 0.3366,
+      "confusion_matrix": [
+        [
+          717,
+          0,
+          73
+        ],
+        [
+          385,
+          0,
+          65
+        ],
+        [
+          368,
+          0,
+          152
+        ]
+      ],
+      "log_loss": 1.0252
+    },
+    "gmm_soft_tier_pair": {
+      "n": 1760,
+      "accuracy": 0.496,
+      "macro_f1": 0.3377,
+      "confusion_matrix": [
+        [
+          721,
+          0,
+          69
+        ],
+        [
+          380,
+          0,
+          70
+        ],
+        [
+          368,
+          0,
+          152
+        ]
+      ],
+      "log_loss": 1.0192
+    },
+    "elo": {
+      "n": 1760,
+      "accuracy": 0.5,
+      "macro_f1": 0.3624,
+      "confusion_matrix": [
+        [
+          647,
+          0,
+          143
+        ],
+        [
+          320,
+          0,
+          130
+        ],
+        [
+          287,
+          0,
+          233
+        ]
+      ],
+      "log_loss": 0.9989
+    },
+    "elo_plus_soft_tiers": {
+      "n": 1760,
+      "accuracy": 0.5028,
+      "macro_f1": 0.3605,
+      "confusion_matrix": [
+        [
+          669,
+          0,
+          121
+        ],
+        [
+          331,
+          0,
+          119
+        ],
+        [
+          304,
+          0,
+          216
+        ]
+      ],
+      "log_loss": 0.9987
+    },
+    "bookmaker_reference": {
+      "n": 1759,
+      "accuracy": 0.5196,
+      "macro_f1": 0.3785,
+      "confusion_matrix": [
+        [
+          667,
+          0,
+          123
+        ],
+        [
+          320,
+          0,
+          129
+        ],
+        [
+          273,
+          0,
+          247
+        ]
+      ],
+      "log_loss": 0.9811
+    }
+  }
+}

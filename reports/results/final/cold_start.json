@@ -1,0 +1,81 @@
+{
+  "n_dropped": 721,
+  "dropped_by_split": {
+    "train": 588,
+    "val": 67,
+    "test": 66
+  },
+  "rule": "side without 5 prior matches gets tier 3",
+  "held_out": {
+    "n": 133,
+    "class_prior": {
+      "n": 133,
+      "accuracy": 0.3459,
+      "macro_f1": 0.1713,
+      "confusion_matrix": [
+        [
+          46,
+          0,
+          0
+        ],
+        [
+          47,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ]
+      ],
+      "log_loss": 1.1313
+    },
+    "tier_pair_default_3": {
+      "n": 133,
+      "accuracy": 0.4135,
+      "macro_f1": 0.3021,
+      "confusion_matrix": [
+        [
+          45,
+          0,
+          1
+        ],
+        [
+          41,
+          0,
+          6
+        ],
+        [
+          30,
+          0,
+          10
+        ]
+      ],
+      "log_loss": 1.0553
+    },
+    "elo": {
+      "n": 133,
+      "accuracy": 0.391,
+      "macro_f1": 0.2991,
+      "confusion_matrix": [
+        [
+          38,
+          0,
+          8
+        ],
+        [
+          30,
+          0,
+          17
+        ],
+        [
+          26,
+          0,
+          14
+        ]
+      ],
+      "log_loss": 1.0525
+    }
+  }
+}
