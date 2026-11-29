@@ -25,20 +25,29 @@ CI) and the overall report.
 | CI: ruff, mypy, pytest, em dash check, pre-commit hygiene, gitleaks | done | `.github/workflows/ci.yml` |
 | Midterm report: your sections | drafted | `reports/midterm/midterm-report.md` |
 | Ryann's sections of the report | waiting on Ryann | `[RYANN: ...]` markers |
+| Midterm submitted (97/100) | done | D2L |
+| **Final:** Leicester variants, GMM soft tiers, style clusters, cold start, Elo | done | `mining_report.py`, `reports/results/final/` |
+| **Final:** Elo + soft tier columns in `features.csv` | done | `elo.py`, `soft_tiers.py`, data contract |
+| **Final:** demo app + backup screenshots | done | `demo.py`, `demo_app.py`, `reports/figures/demo/` |
+| **Final:** report draft, your sections complete | done | `reports/final/Group5_SoccerPrediction_FinalReport.md` |
+| **Final:** slides, your slides complete | done | `reports/final/Group5_SoccerPrediction_Presentation.pptx` |
+| **Final:** Ryann's final-phase spec | done | `docs/specs/ryann-final.md` |
 
 Reproduce everything with `make data features tiers` (about a minute after the download).
 
-## Before the midterm is submitted
+## Left for you (cannot be automated)
 
-1. **Push the repo and add Ryann.** GitHub > Settings > Collaborators > add her account.
-   Then turn on branch protection for `main`: require a pull request and require the
-   CI checks (Lint and format, Type check, Tests, No em dashes, File hygiene, Secret scan).
-2. **Send Ryann her spec** (`docs/specs/ryann-classifier.md` or `build/pdf/ryann-classifier.pdf`).
-3. **Read the report draft** end to end and fix anything that does not sound like you.
-   Every number in your sections comes from `reports/results/`; if you change code,
-   rerun `make tiers` and update the numbers.
-4. **Review Ryann's PR** with `make_model` and her results; merge when CI is green.
-5. **Merge her report sections**, run `make pdf`, check the PDF, and **both of you submit it**.
+1. **Merge pull request #1** (Ryann's classifier, CI green), then review and merge the
+   final-phase pull request.
+2. **Share the slides with Ryann** (Google Slides copy in your Drive, or the `.pptx`) and
+   send her [`docs/specs/ryann-final.md`](ryann-final.md).
+3. **Rehearse together**, start `make demo` before class, and keep the screenshots in
+   `reports/figures/demo/` as the backup.
+4. **Upload the slides to D2L by Tue Dec 1, 4:10 PM.** Each member submits.
+5. **Present Dec 1 (Group 5), attend Dec 3.**
+6. **Final report:** after Ryann fills her `[RYANN: ...]` sections, delete the draft note,
+   `make text && make pdf`, read the PDF, and **both submit by Mon Dec 7, 11:59 PM**.
+7. Optional: the guideline asks for "KSUIDs"; we list NetIDs (accepted at the midterm).
 
 ## Design decisions to be able to defend
 
@@ -53,22 +62,13 @@ Reproduce everything with `make data features tiers` (about a minute after the d
 | K = 3 | best tier-rule accuracy on validation, second-best log loss (1.0070 vs. 1.0059 at K = 5), clean monotone profiles, 99.6% assignment agreement across seeds | `k_sweep.csv`, `summary.json` |
 | Tier 1 = highest mean points per game | k-means labels are arbitrary; ordering makes the tier an ordinal feature | `tiers.fit_tier_model` |
 
-## Next steps (midterm to final)
+## Final-phase results (validation unless noted)
 
-1. **The Leicester problem.** In 2015/16 Leicester won the league but were tier 2 in 22
-   of their 38 matches, because 6 of the 9 clustering features describe shot and corner
-   volume, and Leicester allowed many shots and corners. Try: weighting `form_ppg` and goal features
-   more, PCA before k-means, or adding goal efficiency (goals per shot on target).
-   Measure with the validation tier-pair log loss.
-2. **Soft tiers.** Replace hard assignments with a Gaussian Mixture Model and give the
-   classifier P(tier = k) for each side. Compare with k-means on the same metric.
-3. **Playing-style clusters.** The proposal also mentions style. Cluster on fouls, cards,
-   shot share and corner share (not strength) and test whether style matchups add
-   anything on top of tiers.
-4. **Cold start for promoted teams.** 721 matches are dropped because a team has fewer
-   than 5 prior matches. Default promoted teams to tier 3 (or the relegated teams' average)
-   instead of dropping them.
-5. **Elo comparison.** Ren and Susnjak (2022) used Elo-style ratings. Add an Elo feature
-   as a baseline to show whether the tiers capture the same information.
-6. **Stretch: demo.** Pick two teams and a date, show tiers and Ryann's predicted
-   probabilities (notebook first, small GUI if time allows).
+| Next step from the midterm | Outcome |
+|---|---|
+| 1. Leicester problem | Weighting results or adding goal efficiency puts Leicester in tier 1 but raises val log loss from 1.007 to 1.013 to 1.026. Kept the midterm features. |
+| 2. Soft tiers (GMM) | Soft 1.0067 vs hard GMM 1.0128 vs k-means 1.0070; test 1.019 vs k-means 1.025. BIC never stops falling, so K chosen on validation. |
+| 3. Playing-style clusters | 2 styles (physical vs clean); adding them to the tier table makes val log loss worse (1.0091). |
+| 4. Cold start | 721 dropped matches; default tier 3 gives 1.055 and Elo 1.053 on the held-out ones, vs 1.131 for class rates. |
+| 5. Elo comparison | 0.9885 val, 0.9989 test (bookmaker 0.981): closes 80% of the gap vs 50% for tiers. |
+| 6. Demo | Done (`make demo`). |

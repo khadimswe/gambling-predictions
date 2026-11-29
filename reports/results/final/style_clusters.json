@@ -1,0 +1,47 @@
+{
+  "features": [
+    "form_fouls",
+    "form_yellows",
+    "corners_per_shot",
+    "shot_accuracy"
+  ],
+  "silhouette_by_k": [
+    {
+      "k": 2,
+      "silhouette": 0.219
+    },
+    {
+      "k": 3,
+      "silhouette": 0.198
+    },
+    {
+      "k": 4,
+      "silhouette": 0.189
+    },
+    {
+      "k": 5,
+      "silhouette": 0.182
+    }
+  ],
+  "chosen_k": 2,
+  "style_profiles_raw_means": [
+    {
+      "style": 0,
+      "form_fouls": 13.424,
+      "form_yellows": 1.692,
+      "corners_per_shot": 0.41,
+      "shot_accuracy": 0.361
+    },
+    {
+      "style": 1,
+      "form_fouls": 16.245,
+      "form_yellows": 2.294,
+      "corners_per_shot": 0.412,
+      "shot_accuracy": 0.327
+    }
+  ],
+  "val_log_loss": {
+    "tiers only": 1.007,
+    "tiers + style": 1.0091
+  }
+}

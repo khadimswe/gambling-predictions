@@ -32,6 +32,26 @@ def cmd_tiers_report(args: argparse.Namespace) -> None:
     print(f"results in {config.RESULTS_DIR}, figures in {config.FIGURES_DIR}")
 
 
+def cmd_mining_report(args: argparse.Namespace) -> None:
+    from soccer_predict import mining_report
+
+    summary = mining_report.run()
+    print(json.dumps(summary, indent=2, default=float))
+    print(f"results in {mining_report.RESULTS}, figures in {mining_report.FIGURES}")
+
+
+def cmd_demo(args: argparse.Namespace) -> None:
+    import subprocess
+    from pathlib import Path
+
+    app = Path(__file__).with_name("demo_app.py")
+    try:
+        command = [sys.executable, "-m", "streamlit", "run", str(app), "--theme.base", "light"]
+        subprocess.run(command, check=True)
+    except FileNotFoundError:  # pragma: no cover
+        sys.exit('error: install the demo extra first: pip install -e ".[demo]"')
+
+
 def cmd_train(args: argparse.Namespace) -> None:
     from soccer_predict import classifier, evaluate, pipeline
 
@@ -68,6 +88,12 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("tiers-report", help="run Khadim's tier experiments and write figures")
     p.add_argument("--example", default="E0_1516_20160206_ManCity", help="match_id to trace")
     p.set_defaults(func=cmd_tiers_report)
+
+    p = sub.add_parser("mining-report", help="run Khadim's final-phase experiments (Elo, GMM)")
+    p.set_defaults(func=cmd_mining_report)
+
+    p = sub.add_parser("demo", help="open the demo app in the browser (needs the demo extra)")
+    p.set_defaults(func=cmd_demo)
 
     p = sub.add_parser("train", help="train and evaluate Ryann's classifier")
     p.add_argument("--model", default="logreg", help="model kind passed to make_model")

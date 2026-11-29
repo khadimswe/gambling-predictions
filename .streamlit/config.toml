@@ -1,0 +1,9 @@
+# Settings for the demo app (`soccer demo`). Light theme so the report-style charts match.
+[theme]
+base = "light"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

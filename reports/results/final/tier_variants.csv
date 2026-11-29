@@ -1,0 +1,7 @@
+variant,n_dims,val_pair_log_loss,val_tier_rule_accuracy,leicester_1516_tier1_matches,leicester_1516_matches
+midterm: 9 form features,9,1.007,0.5165,14,37
+results weighted x2,9,1.0168,0.5108,19,37
+results weighted x3,9,1.0178,0.5108,24,37
+"results only (ppg, goals)",3,1.0263,0.5034,35,37
+"PCA, 90% of variance",5,1.0083,0.5165,13,37
+9 features + goal efficiency,11,1.0125,0.4727,28,37

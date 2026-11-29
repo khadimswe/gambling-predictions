@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV := .venv
 BIN := $(VENV)/bin
 
-.PHONY: help setup data features tiers train lint format typecheck test text secrets check pdf clean
+.PHONY: help setup data features tiers mining demo train lint format typecheck test text secrets check pdf clean
 
 help: ## list targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -21,6 +21,13 @@ features: ## build data/processed/features.csv (includes tiers)
 
 tiers: ## Khadim: rerun tier experiments, refresh reports/results and figures
 	$(BIN)/soccer tiers-report
+
+mining: ## Khadim: final experiments (Elo, soft tiers, Leicester variants) into reports/
+	$(BIN)/soccer mining-report
+
+demo: ## open the demo app (installs the demo extra the first time)
+	$(BIN)/pip install -q -e ".[demo]"
+	$(BIN)/soccer demo
 
 train: ## Ryann: train + evaluate the classifier on validation
 	$(BIN)/soccer train --model logreg
@@ -47,8 +54,8 @@ secrets: ## gitleaks over full git history (brew install gitleaks)
 
 check: lint typecheck test text secrets ## everything CI runs
 
-pdf: ## render specs and the midterm report to build/pdf/*.pdf
-	$(BIN)/python scripts/build_pdf.py docs/specs/khadim-tiers.md docs/specs/ryann-classifier.md reports/midterm/midterm-report.md
+pdf: ## render specs, midterm and final reports to build/pdf/*.pdf
+	$(BIN)/python scripts/build_pdf.py docs/specs/khadim-tiers.md docs/specs/ryann-classifier.md docs/specs/ryann-final.md reports/midterm/midterm-report.md reports/final/Group5_SoccerPrediction_FinalReport.md
 
 clean: ## remove caches and build output
 	rm -rf build .pytest_cache .mypy_cache .ruff_cache .coverage htmlcov

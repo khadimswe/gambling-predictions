@@ -1,0 +1,33 @@
+{
+  "best_elo_params_on_val": {
+    "k": 10,
+    "home_advantage": 25,
+    "season_regression": 0.3,
+    "goal_margin": true,
+    "val_log_loss": 0.9884,
+    "val_accuracy": 0.5262
+  },
+  "chosen_elo_params": {
+    "k": 10.0,
+    "home_advantage": 50.0,
+    "season_regression": 0.3,
+    "goal_margin": true,
+    "initial": 1500.0
+  },
+  "val_log_loss": {
+    "class_prior": 1.0677,
+    "kmeans_tier_pair": 1.007,
+    "gmm_soft_tier_pair": 1.0067,
+    "elo": 0.9885,
+    "elo_plus_soft_tiers": 0.9876,
+    "bookmaker_reference": 0.9759
+  },
+  "test_log_loss": {
+    "class_prior": 1.0695,
+    "kmeans_tier_pair": 1.0252,
+    "gmm_soft_tier_pair": 1.0192,
+    "elo": 0.9989,
+    "elo_plus_soft_tiers": 0.9987,
+    "bookmaker_reference": 0.9811
+  }
+}
