@@ -6,6 +6,7 @@ same table to reports/results/tuning_val.csv.
 """
 
 import itertools
+from typing import Any
 
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -16,7 +17,14 @@ from sklearn.preprocessing import StandardScaler
 from soccer_predict import classifier, config, elo, evaluate, pipeline
 
 
-def fit_and_score(name, model, columns, train, val, results):
+def fit_and_score(
+    name: str,
+    model: Any,
+    columns: list[str],
+    train: pd.DataFrame,
+    val: pd.DataFrame,
+    results: list[dict[str, Any]],
+) -> None:
     """Fit one model on the training season, score it on the validation season."""
     model.fit(train[columns], train["target"])
     pred = model.predict(val[columns])
@@ -36,12 +44,12 @@ def fit_and_score(name, model, columns, train, val, results):
     print(results[-1], flush=True)
 
 
-def run(df):
+def run(df: pd.DataFrame) -> None:
     train = df[df["split"] == "train"]
     val = df[df["split"] == "val"]
     base = classifier.feature_columns(use_tiers=True)  # the 25 midterm columns
     with_elo = base + elo.ELO_COLUMNS  # 25 + home_elo, away_elo, elo_diff
-    results = []
+    results: list[dict[str, Any]] = []
 
     # 5a. Logistic Regression: try different C values (C small = stronger penalty).
     #     Also 5c: the same thing with Elo added.
