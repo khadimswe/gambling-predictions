@@ -17,6 +17,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from soccer_predict import elo
 from soccer_predict.features import FORM_COLUMNS
 
 # Pre-match features only. Never add home_goals, home_shots, etc. from the match
@@ -25,9 +26,16 @@ FORM_FEATURES = [f"{side}_{col}" for side in ("home", "away") for col in FORM_CO
 TIER_FEATURES = ["home_tier", "away_tier", "tier_diff"]
 
 
-def feature_columns(use_tiers: bool = True) -> list[str]:
-    """Columns the classifier is allowed to see. use_tiers=False is the ablation."""
-    return FORM_FEATURES + (TIER_FEATURES if use_tiers else [])
+def feature_columns(use_tiers: bool = True, use_elo: bool = False) -> list[str]:
+    """Columns the classifier is allowed to see.
+
+    use_tiers=False is the tier ablation (drops the 3 tier columns).
+    use_elo=True adds Khadim's 3 Elo columns (home_elo, away_elo, elo_diff).
+    """
+    cols = FORM_FEATURES + (TIER_FEATURES if use_tiers else [])
+    if use_elo:
+        cols = cols + elo.ELO_COLUMNS
+    return cols
 
 
 def make_model(kind: str = "logreg", **params: Any) -> Any:
@@ -70,14 +78,25 @@ def make_model(kind: str = "logreg", **params: Any) -> Any:
     )
 
 
-def train(train_df: pd.DataFrame, kind: str = "logreg", use_tiers: bool = True) -> Any:
-    """Fit a model on the training split and return it."""
-    model = make_model(kind)
-    model.fit(train_df[feature_columns(use_tiers)], train_df["target"])
+def train(
+    train_df: pd.DataFrame,
+    kind: str = "logreg",
+    use_tiers: bool = True,
+    use_elo: bool = False,
+    **params: Any,
+) -> Any:
+    """Fit a model on the training split and return it.
+
+    Extra keyword arguments (for example C=0.01) are passed to make_model.
+    """
+    model = make_model(kind, **params)
+    model.fit(train_df[feature_columns(use_tiers, use_elo)], train_df["target"])
     return model
 
 
-def predict(model: Any, df: pd.DataFrame, use_tiers: bool = True) -> tuple[np.ndarray, np.ndarray]:
+def predict(
+    model: Any, df: pd.DataFrame, use_tiers: bool = True, use_elo: bool = False
+) -> tuple[np.ndarray, np.ndarray]:
     """Return (predicted targets, class probabilities with columns H, D, A)."""
-    X = df[feature_columns(use_tiers)]
+    X = df[feature_columns(use_tiers, use_elo)]
     return np.asarray(model.predict(X)), np.asarray(model.predict_proba(X))

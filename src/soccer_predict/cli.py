@@ -58,16 +58,24 @@ def cmd_train(args: argparse.Namespace) -> None:
     df = pipeline.load_features()
     use_tiers = not args.no_tiers
     train = df[df["split"] == "train"]
-    model = classifier.train(train, kind=args.model, use_tiers=use_tiers)
+    # Optional settings picked during tuning (only passed on when given).
+    params = {}
+    if args.C is not None:
+        params["C"] = args.C
+    model = classifier.train(
+        train, kind=args.model, use_tiers=use_tiers, use_elo=args.elo, **params
+    )
 
-    results = {"model": args.model, "use_tiers": use_tiers}
+    results = {"model": args.model, "use_tiers": use_tiers, "use_elo": args.elo, "params": params}
     splits = ["val", "test"] if args.test else ["val"]
     for split in splits:
         part = df[df["split"] == split]
-        pred, proba = classifier.predict(model, part, use_tiers=use_tiers)
+        pred, proba = classifier.predict(model, part, use_tiers=use_tiers, use_elo=args.elo)
         results[split] = evaluate.evaluate(part["target"], pred, proba)
 
-    name = f"classifier_{args.model}{'' if use_tiers else '_no_tiers'}.json"
+    tiers_part = "" if use_tiers else "_no_tiers"
+    elo_part = "_elo" if args.elo else ""
+    name = f"classifier_{args.model}{tiers_part}{elo_part}.json"
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (config.RESULTS_DIR / name).write_text(json.dumps(results, indent=2) + "\n")
     print(json.dumps(results, indent=2))
@@ -98,6 +106,8 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("train", help="train and evaluate Ryann's classifier")
     p.add_argument("--model", default="logreg", help="model kind passed to make_model")
     p.add_argument("--no-tiers", action="store_true", help="ablation: drop tier features")
+    p.add_argument("--elo", action="store_true", help="add Khadim's Elo columns")
+    p.add_argument("--C", type=float, default=None, help="Logistic Regression C (strength 1/C)")
     p.add_argument("--test", action="store_true", help="also score the test season (do this once)")
     p.set_defaults(func=cmd_train)
 
